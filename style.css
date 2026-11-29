@@ -1,0 +1,414 @@
+﻿/* ========== 基础 ========== */
+html, body { 
+  height: 100%; 
+}
+
+body {
+  background: #9f9e9e;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  /* 加上这一行，恢复微软雅黑字体 */
+  font-family: "Helvetica Neue", Helvetica, "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+}
+
+a:hover, a:active, a:focus { text-decoration: none; }
+dl, ol, ul { margin-top: 0; margin-bottom: 1rem; }
+ul { padding: 0; }
+
+/* 只重置导航区列表，避免影响富文本 */
+.dh ul, .search-engine-list, .search-hot-text ul { list-style: none; }
+.dh li, .search-engine-list li, .search-hot-text li { list-style: none; }
+
+/* ========== 导航卡片 ========== */
+.dh { 
+  padding: 0 10px; 
+  margin-bottom: 10px; 
+}
+
+.dh .col-xs-4 { 
+  padding: 0 3px; 
+  margin-bottom: 0.5rem; 
+}
+
+/* 链接默认状态 */
+/* 默认状态 */
+.dh a {
+  background: rgba(255,255,255,1);
+  text-align: center;
+  display: block;
+  line-height: 45px;
+  height: 45px;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #808080 !important; /* 强制灰色，防止被其他样式覆盖 */
+  transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -webkit-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 5px;
+}
+
+/* 点击过后的状态（强制恢复灰色，去掉紫色） */
+.dh a:visited {
+  color: #808080 !important;
+}
+
+/* 鼠标悬浮状态 */
+.dh a:hover {
+  color: #FFF !important; /* 强制白色 */
+  font-size: 20px; 
+  font-weight: bold;
+  background: #edaa34;
+}
+
+.dhname {
+  font-size: 16px;
+  font-weight: 400;
+  color: #808080;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ========== 搜索区 ========== */
+.sousuo {
+  padding: 35px 0 20px 0;
+}
+
+.search {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.search-box {
+  height: 50px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: nowrap;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+}
+
+.search-icon {
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.search-input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  line-height: 50px;
+  font-size: 16px;
+  color: #555;
+  border: none;
+  outline: none;
+  padding: 0 40px 0 45px;
+  background: transparent;
+}
+
+.search-clear {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  font-size: 20px;
+  color: #999;
+  margin-top: -10px;
+  cursor: pointer;
+  display: none;
+  z-index: 2;
+}
+
+.search-btn {
+  width: 80px;
+  height: 50px;
+  background: #fff;
+  border: none;
+  color: #64B5F6;
+  font-weight: bold;
+  border-left: 1px solid #e6e6e6;
+  outline: none;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: #f5f5f5;
+}
+
+/* 搜索引擎下拉 */
+.search-engine {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 100%; /* 宽度和搜索框对齐 */
+  background: transparent; /* 去掉白色底色 */
+  padding: 0; /* 去掉内边距 */
+  border-radius: 0; 
+  box-shadow: none; /* 去掉阴影 */
+  transition: all 0.3s;
+  display: none;
+  z-index: 999;
+}
+}
+  /* 调整内边距，上下各留 15px，左右留出 10px */
+  padding: 15px 10px 5px 10px; 
+  border-radius: 5px;
+  box-shadow: 0 5px 20px 0 #d8d7d7;
+  transition: all 0.3s;
+  display: none;
+  z-index: 999;
+}
+
+/* 之前的 head 和 tit 样式可以删掉了，留着也不影响 */
+
+.search-engine-head {
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+/* 让列表变成 flex 容器，均分宽度 */
+.search-engine-list {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+}
+
+/* 每个按钮的宽度 */
+.search-engine-list {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+}
+
+.search-engine-list li {
+  flex: 1;
+  margin: 0 8px; /* 按钮之间的间距 */
+  line-height: 30px;
+  font-size: 14px;
+  padding: 5px 15px;
+  background: #fff; /* 按钮自己保持白底 */
+  color: #999;
+  cursor: pointer;
+  border-radius: 4px; /* 按钮自己的小圆角 */
+  box-sizing: border-box;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 给按钮自己加一点淡淡的阴影，更有质感 */
+}
+
+/* 第一个不要左边距，最后一个不要右边距 */
+.search-engine-list li:first-child { margin-left: 0; }
+.search-engine-list li:last-child { margin-right: 0; }
+
+.search-engine-tool {
+  float: right;
+  font-size: 12px;
+  color: #999;
+}
+
+.search-engine-tool > span {
+  float: right;
+  display: inline-block;
+  width: 25px;
+  height: 15px;
+  background: url(../images/off_on.png) no-repeat 0px 0px;
+  cursor: pointer;
+  margin-left: 5px;
+}
+.search-engine-tool > span.off {
+  background-position: -30px 0px;
+}
+
+.search-engine-list::after {
+  content: '';
+  clear: both;
+  display: table;
+}
+
+.search-engine-list li {
+  float: left;
+  /* 使用 calc 算好宽度，留出右边距 */
+  width: calc(20% - 10px); 
+  margin: 0 10px 10px 0;
+  line-height: 30px;
+  font-size: 14px;
+  padding: 5px 10px;
+  background: #f9f9f9;
+  color: #999;
+  cursor: pointer;
+  border-radius: 4px;
+  box-sizing: border-box; /* 防止 padding 撑破宽度 */
+}
+
+.search-engine-list li:hover {
+  background: #eee;
+}
+
+.search-engine-list li img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  float: left;
+  margin-right: 8px;
+  margin-top: 3px;
+}
+
+/* 热词下拉 */
+.search-hot-text {
+  position: absolute;
+  top: 52px;
+  z-index: 100;
+  width: calc(100% - 2px);
+  margin-left: 1px;
+  border-radius: 0 0 10px 10px;
+  background: #FFF;
+  box-shadow: 0px 4px 5px 0px rgba(204, 204, 204, 0.5);
+}
+
+.search-hot-text ul li {
+  border-top: 1px solid #f2f2f2;
+  line-height: 35px;
+  font-size: 14px;
+  padding: 0px 25px;
+  color: #777;
+  cursor: pointer;
+}
+.search-hot-text ul li:hover,
+.search-hot-text ul li.current {
+  background: #f5f5f5;
+  color: #333;
+}
+
+/* ========== 头部 / 标题 ========== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  height: 50px;
+  background: #FFF;
+  display: none;
+}
+
+.not_operational {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  background: rgba(255,255,255,.8);
+  display: none;
+}
+
+/* ========== 布局容器 ========== */
+/* 这是让页脚贴底的关键：占据剩余空间 */
+#content {
+  flex: 1 0 auto; 
+  display: flex;
+  flex-direction: column;
+}
+
+.content-box {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 10px;
+  width: 100%;
+}
+
+.main-index {
+  padding-top: 20px;
+  padding-bottom: 50px;
+}
+
+/* 骑马导航 Logo */
+.main {
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+header .logo, .main .logo {
+  font-size: 24px;
+  margin: 0;
+  font-weight: 400;
+  text-align: center;
+}
+
+header .logo a, .main .logo a {
+  color: #0d8df5;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* ========== 回到顶部 ========== */
+#get-top {
+  width: 40px;
+  height: 40px;
+  background: #03b8cf;
+  color: #FFF;
+  position: fixed;
+  right: 15px;
+  bottom: 55px;
+  line-height: 38px;
+  text-align: center;
+  font-size: 30px;
+  cursor: pointer;
+  display: none;
+  z-index: 100;
+  border-radius: 4px;
+  opacity: 0.8;
+}
+#get-top:hover { opacity: 1; }
+#get-top i { margin: 0; font-size: 20px; }
+
+/* ========== 页脚 ========== */
+.footer {
+  width: 100%;
+  background-color: #fff;
+  font-size: 13px;
+  padding: 15px 0;
+  flex-shrink: 0; /* 保证页脚不会被压缩 */
+  color: #959595;
+  text-align: center;
+}
+
+.footer a { color: #959595; }
+
+/* ========== 媒体查询 (响应式) ========== */
+@media (min-width: 768px) {
+  .sousuo { padding: 20px 0 30px 0; }
+  .search-clear { right: 95px; }
+}
+
+@media (min-width: 992px) {
+  .search { width: 650px; }
+  /* 把下面的 .search-engine 和 .search-engine-list li 删掉 */
+  .search-hot-text { width: 648px; margin-left: 1px; }
+  .dh { padding: 0px 20px; margin-bottom: 20px; }
+  .main-index { padding-top: 40px; }
+}
+
+/* 修复 Bootstrap/ZUI 的栅格列浮动 */
+.row::after {
+  content: "";
+  display: table;
+  clear: both;
+}

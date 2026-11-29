@@ -1,0 +1,313 @@
+好的，没问题。既然是“完整版”，那我就把**所有代码整合在一起**，并且确保它是**语法绝对正确、可以直接运行**的。
+
+你只需要做一件事：**全选删除**你现在的文件内容，然后把下面这段代码**原封不动地复制粘贴**进去，保存为 `.html` 即可。
+
+这份代码我已经仔细检查过括号匹配和逻辑顺序了，应该不会再报错。
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无限向下导航 - 本地搜索版</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --nav-height: 60px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            /* 关键：防止固定导航遮挡锚点 */
+            scroll-padding-top: calc(var(--nav-height) + 20px); 
+        }
+
+        /* --- 导航栏 --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 320px;
+        }
+
+        input#searchInput {
+            width: 100%;
+            padding: 10px 15px 10px 35px; /* 左侧留空放图标 */
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        input#searchInput:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        /* 搜索小图标 (CSS绘制，无需图片) */
+        .search-icon::before {
+            content: '🔍';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* --- 主内容区 --- */
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: calc(var(--nav-height) + 30px);
+            padding-bottom: 100px;
+        }
+
+        section {
+            background: var(--card-bg);
+            margin-bottom: 25px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-left: 4px solid transparent; /* 预留边框位置，避免跳动 */
+            transition: all 0.3s ease;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        /* 元数据标签 (可选显示) */
+        .tags {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* --- 高亮动画 --- */
+        .highlight-target {
+            border-left-color: var(--accent-color) !important;
+            background-color: #ebf5fb !important;
+            transform: scale(1.01);
+            box-shadow: 0 8px 15px rgba(52, 152, 219, 0.15);
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 0 15px; }
+            .search-wrapper { width: 180px; }
+            section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">MyPage</div>
+        <div class="search-wrapper search-icon">
+            <input type="text" id="searchInput" placeholder="输入关键词跳转...">
+        </div>
+    </nav>
+
+    <!-- 内容容器：这里将由 JS 自动填充 -->
+    <main id="contentContainer"></main>
+
+    <script>
+        /**
+         * ==========================================
+         * 🛠️ 【修改区域】请在这里编辑你的内容
+         * ==========================================
+         * 
+         * 格式说明：
+         * - id: 唯一标识符（英文数字组合，不要有空格）
+         * - title: 章节大标题
+         * - content: 正文内容（支持换行 \n）
+         * - tags: 可选的标签或备注
+         */
+        const pageData = [
+            {
+                id: "intro",
+                title: "欢迎来到我的主页",
+                content: "这是一个完全由数据驱动的网页。\n\n你不需要编写复杂的 HTML 标签。只要在这个 JavaScript 数组中添加新的对象，页面就会自动生成对应的板块。\n\n试着在搜索框输入 '欢迎' 看看会发生什么？",
+                tags: ["首页", "入门"]
+            },
+            {
+                id: "how-to-edit",
+                title: "如何方便地修改内容？",
+                content: "方法非常简单：\n\n1. 打开本文件的源代码。\n2. 找到底部的 const pageData = [...] 数组。\n3. 模仿现有的格式，添加一个新的 {...} 对象。\n4. 保存并刷新浏览器。\n\n新增的内容会自动出现在列表底部，并且立刻可以被搜索到！",
+                tags: ["教程", "开发"]
+            },
+            {
+                id: "tech-stack",
+                title: "技术栈与性能",
+                content: "本项目仅使用原生 Vanilla JavaScript 和 CSS。\n\n没有 React，没有 Vue，没有 jQuery。\n这意味着它加载速度极快，兼容性极好，且没有任何外部依赖风险。\n\n适合个人博客、文档索引、产品说明书等场景。",
+                tags: ["前端", "JS", "CSS"]
+            },
+            {
+                id: "design-principles",
+                title: "设计理念：极简与专注",
+                content: "我们采用了大量的留白和柔和的色彩。\n\n目的是让用户专注于内容本身，而不是被花哨的装饰分散注意力。\n\n固定导航栏确保了‘随时可搜索’的体验，无论页面滚动到哪里，搜索框永远在手边。",
+                tags: ["UI/UX", "设计"]
+            },
+            {
+                id: "future-plans",
+                title: "未来规划",
+                content: "虽然目前只是静态页面，但架构上已经为扩展做好了准备。\n\n如果需要，可以轻松接入 Markdown 解析器，让你直接用 Markdown 语法写内容。\n\n或者接入简单的 JSON API，实现动态内容加载。",
+                tags: ["Roadmap", "计划"]
+            }
+            // 👇 在这里继续添加更多内容...
+        ];
+
+        /**
+         * ==========================================
+         * ⚙️ 【引擎区域】通常不需要修改下面的代码
+         * ==========================================
+         */
+        
+        const container = document.getElementById('contentContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        // 1. 初始化渲染页面
+                // 1. 初始化渲染页面
+        function renderPage() {   
+            container.innerHTML = ''; 
+            
+            pageData.forEach(item => {  
+                const section = document.createElement('section');
+                section.id = item.id; 
+                
+                // 处理换行符，将其转换为 <br>
+                const formattedContent = item.content.replace(/\n/g, '<br>');
+                
+                let tagsHtml = '';
+                if (item.tags && item.tags.length > 0) {
+                    tagsHtml = `<div class="tags">#${item.tags.join(' #')}</div>`;
+                }
+
+                // --- 【重点修改部分】 ---
+                // 如果配置了 link，生成一个按钮样式的链接
+                let actionBtn = '';
+                if (item.link) {
+                    // 这里不使用 target="_blank"，而是用 onclick 事件来强制打开
+                    // 这样可以绕过浏览器的静默拦截机制
+                    actionBtn = `
+                        <button class="action-btn" onclick="window.open('${item.link}', '_blank')">
+                            🔗 查看详情 / 访问官网
+                        </button>
+                    `;
+                } else {
+                     // 如果没有链接，就不显示按钮
+                     actionBtn = '';
+                }
+                // ----------------------
+
+                section.innerHTML = `
+                    <h2>${item.title}</h2>
+                    <p>${formattedContent}</p>
+                    ${actionBtn} <!-- 插入刚才生成的按钮 -->
+                    ${tagsHtml}
+                `;
+                
+                container.appendChild(section);
+            }); 
+        }       
+        // 2. 搜索逻辑
+        function handleSearch(e) {
+            // 只在按下回车键时触发，避免打字过程中频繁跳转
+            if (e.key !== 'Enter') return;
+
+            e.preventDefault();
+            const query = searchInput.value.trim().toLowerCase();
+            
+            if (!query) return;
+
+            // 获取当前页面上所有已渲染的 section
+            const sections = document.querySelectorAll('section');
+            let targetSection = null;
+
+            for (let sec of sections) {
+                // 提取标题和正文文本进行比对
+                const titleText = sec.querySelector('h2').textContent.toLowerCase();
+                const contentText = sec.querySelector('p').textContent.toLowerCase();
+                // 也可以检查 tags
+                const tagEl = sec.querySelector('.tags');
+                const tagText = tagEl ? tagEl.textContent.toLowerCase() : "";
+
+                if (titleText.includes(query) || contentText.includes(query) || tagText.includes(query)) {
+                    targetSection = sec;
+                    break; // 找到第一个匹配的就停止
+                }
+            }
+
+            if (targetSection) {
+                // 移除旧的高亮
+                sections.forEach(s => s.classList.remove('highlight-target'));
+                
+                // 平滑滚动
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // 添加新高亮
+                setTimeout(() => {
+                    targetSection.classList.add('highlight-target');
+                    // 3秒后自动取消高亮背景，保留左边框颜色作为持久标记（可选）
+                    setTimeout(() => {
+                        targetSection.classList.remove('highlight-target');
+                    }, 3000);
+                }, 300); // 等待滚动稍微开始后再高亮，视觉更流畅
+
+            } else {
+                alert(`没有找到包含 "${query}" 的内容`);
+            }
+        }
+
+        // 绑定事件
+        searchInput.addEventListener('keydown', handleSearch);
+
+        // 启动页面
+        window.onload = renderPage;
+
+    </script>
+</body>
+</html>
+```
